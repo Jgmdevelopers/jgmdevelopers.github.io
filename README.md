@@ -39,3 +39,46 @@ Abrir `index.html` en un navegador. No requiere dependencias ni compilación.
 ## Privacidad
 
 No incluir datos sensibles, claves, código o capturas internas de sistemas institucionales.
+
+
+## GM.DEV v1.5 — Catálogo comercial
+
+Incorporación de una sección independiente de productos
+digitales disponibles para contratar.
+
+### Primer producto comercial
+
+- Nombre: Portfolio CV Pro.
+- Versión: v1.0.0.
+- Estado: publicado y validado en producción.
+- Modalidad: personalización y publicación por cliente.
+- Demostración:
+  https://jgmdevelopers.github.io/portfolio-cv-pro/
+
+### Características del catálogo
+
+- Separación entre productos comerciales y casos de estudio.
+- Tarjetas comerciales reutilizables.
+- Capturas reales optimizadas en formato WebP.
+- Diseño responsive integrado con Dark Premium.
+- Acceso directo a demostraciones.
+- Solicitudes de presupuesto mediante correo electrónico.
+- Navegación interna accesible.
+
+### Decisiones técnicas
+
+- Sin backend ni base de datos.
+- Sin dependencias adicionales.
+- Sin servicios de infraestructura pagos.
+- Incorporación progresiva de productos validados.
+- No presentar proyectos en desarrollo como productos
+  comerciales terminados.
+
+### Validaciones previas a publicación
+
+- Navegación móvil y escritorio.
+- Ausencia de desbordamiento horizontal.
+- Carga correcta de recursos gráficos.
+- Funcionamiento de enlaces comerciales.
+- Regresión de las funcionalidades existentes.
+- Accesibilidad y navegación mediante teclado.

@@ -29,7 +29,7 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeMenu({ restoreFocus: true });
 });
 
-const desktopQuery = window.matchMedia('(min-width: 651px)');
+const desktopQuery = window.matchMedia("(min-width: 768px)");
 function onDesktopChange(event) { if (event.matches) closeMenu(); }
 if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', onDesktopChange);
 else desktopQuery.addListener?.(onDesktopChange);

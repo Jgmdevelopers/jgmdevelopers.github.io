@@ -946,3 +946,200 @@ footer {
   background: var(--page-black);
   border-top-color: var(--border-dark);
 }
+
+/* GM.DEV v1.5 — Catálogo comercial */
+
+.product-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.product-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  background: var(--surface-black);
+  border: 1px solid var(--border-dark);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.product-visual {
+  min-width: 0;
+  padding: 26px;
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      #163b3c,
+      transparent 65%
+    ),
+    #080d14;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.product-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border-dark);
+  box-shadow: 0 18px 45px #0006;
+}
+
+.product-caption {
+  display: block;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.product-body {
+  min-width: 0;
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.product-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.product-status {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.product-status::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.product-version {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.product-body h3 {
+  font-size: clamp(27px, 3vw, 37px);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.product-body p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.product-body .product-tagline {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.product-features {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+  display: grid;
+  gap: 10px;
+}
+
+.product-features li {
+  position: relative;
+  padding-left: 24px;
+  color: #c5d9e5;
+  font-size: 14px;
+}
+
+.product-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+  .product-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-visual {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 650px) {
+  .product-visual {
+    padding: 15px;
+  }
+
+  .product-body {
+    padding: 23px;
+  }
+
+  .product-actions {
+    flex-direction: column;
+  }
+
+  .product-actions .btn {
+    width: 100%;
+  }
+}
+/* GM.DEV v1.5 — Navegación responsive */
+
+.brand,
+.nav-links a {
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .nav {
+    min-height: 65px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    background: #080b10;
+    padding: 22px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+}
