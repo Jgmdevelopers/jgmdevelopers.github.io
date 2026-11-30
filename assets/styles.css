@@ -1143,3 +1143,299 @@ footer {
   }
 
 }
+
+/* =========================================
+   GM.DEV v1.6 — Consolidacion comercial
+   ========================================= */
+
+.product-card-commercial {
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.1fr);
+  align-items: stretch;
+}
+
+.product-card-commercial .product-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.product-audience {
+  margin-top: 24px;
+}
+
+.product-audience h4,
+.product-subtitle {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.product-audience ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  margin: 0 0 24px;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.product-card-commercial .product-features {
+  margin: 0 0 12px;
+}
+
+.product-card-commercial .product-actions {
+  margin-top: 20px;
+}
+
+.product-body .product-contact-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.product-showcase {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      #163b3c,
+      transparent 65%
+    ),
+    #080d14;
+  border-left: 1px solid var(--border-dark);
+}
+
+.product-showcase-heading h4 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.product-showcase-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.product-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.product-demo-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-black);
+  border: 1px solid var(--border-dark);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.product-demo-image {
+  display: block;
+  min-width: 0;
+}
+
+.product-demo-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.product-demo-image:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.product-demo-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+}
+
+.product-demo-label {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.product-demo-body h5 {
+  margin: 0;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.product-demo-body p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.product-demo-body .btn {
+  width: 100%;
+  margin-top: auto;
+  padding: 10px 12px;
+  font-size: 12px;
+  text-align: center;
+  white-space: normal;
+}
+
+.product-showcase-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+@media (max-width: 1000px) {
+  .product-card-commercial {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-showcase {
+    border-left: 0;
+    border-top: 1px solid var(--border-dark);
+  }
+}
+
+@media (max-width: 650px) {
+  .product-showcase {
+    padding: 20px;
+  }
+
+  .product-demo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-demo-body {
+    padding: 18px;
+  }
+
+  .product-card-commercial .product-actions .btn {
+    white-space: normal;
+  }
+}
+/* GM.DEV v1.6 - Optimizacion visual comercial */
+
+.product-card-commercial {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.product-card-commercial .product-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  align-items: start;
+  justify-content: initial;
+}
+
+.product-card-commercial .product-heading,
+.product-card-commercial .product-body > h3,
+.product-card-commercial .product-tagline,
+.product-card-commercial .product-body > p,
+.product-card-commercial .product-actions {
+  grid-column: 1 / -1;
+}
+
+.product-card-commercial .product-body > p {
+  max-width: 760px;
+}
+
+.product-card-commercial .product-audience {
+  grid-column: 1;
+  grid-row: 5 / span 2;
+  margin-top: 20px;
+}
+
+.product-card-commercial .product-subtitle {
+  grid-column: 2;
+  grid-row: 5;
+  margin-top: 20px;
+}
+
+.product-card-commercial .product-features {
+  grid-column: 2;
+  grid-row: 6;
+}
+
+.product-card-commercial .product-showcase {
+  border-left: 0;
+  border-top: 1px solid var(--border-dark);
+  justify-content: flex-start;
+  padding: clamp(20px, 4vw, 36px);
+}
+
+.product-card-commercial .product-demo-grid {
+  gap: 24px;
+}
+
+.product-card-commercial .product-demo-body {
+  padding: 20px;
+}
+
+.product-card-commercial .product-demo-body h5 {
+  font-size: 21px;
+}
+
+.product-card-commercial .product-demo-body .btn {
+  font-size: 14px;
+  padding: 12px 16px;
+}
+
+#productos {
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 650px) {
+  .product-card-commercial .product-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+  }
+
+  .product-card-commercial .product-demo-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .product-card-commercial .product-showcase {
+    padding: 18px;
+  }
+
+  .product-card-commercial .product-audience {
+    margin-top: 20px;
+  }
+
+  .product-card-commercial .product-subtitle {
+    margin-top: 0;
+  }
+
+  #productos {
+    scroll-margin-top: 75px;
+  }
+}

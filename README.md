@@ -82,3 +82,103 @@ digitales disponibles para contratar.
 - Funcionamiento de enlaces comerciales.
 - Regresión de las funcionalidades existentes.
 - Accesibilidad y navegación mediante teclado.
+
+
+## GM.DEV v1.6 — Consolidación comercial
+
+Fecha: 30/11/2026.
+
+### Objetivo
+
+Consolidar GM.DEV como plataforma de presentación
+y comercialización de productos digitales, priorizando
+soluciones disponibles para contratar sobre nuevas
+funcionalidades.
+
+### Mejoras incorporadas
+
+- Consolidación del catálogo comercial de Portfolio CV Pro.
+- Comunicación orientada a profesionales no técnicos,
+  trabajadores independientes, estudiantes y personas
+  que buscan empleo.
+- Presentación de dos demostraciones funcionales.
+- Capturas reales de producción con fotografías ficticias.
+- Recursos gráficos optimizados en formato WebP.
+- Distribución responsive de las tarjetas comerciales.
+- Llamado principal a solicitar una propuesta personalizada.
+- Acceso directo a ambas demostraciones.
+- Identificación explícita de los perfiles ficticios.
+- Conservación de la identidad visual Dark Premium.
+
+### Demostraciones comerciales
+
+#### Adrián Méndez — Arquitecto
+
+Portfolio CV Pro v1.0.0.
+
+https://jgmdevelopers.github.io/portfolio-cv-pro/
+
+#### Camila Ríos — Niñera y cuidadora
+
+DEMO-003.
+
+https://jgmdevelopers.github.io/portfolio-cv-demo-camila-rios/
+
+Commit de desarrollo: aa0d5f7.
+
+Commit de publicación: 4d45f07.
+
+### Validaciones locales
+
+Suite de aceptación mediante Playwright:
+
+- 108 controles aprobados.
+- 0 controles fallidos.
+- 18 controles por resolución.
+- Resoluciones: 360, 390, 768, 1024, 1440 y 1920 px.
+
+Suite complementaria de regresión:
+
+- 20 controles aprobados.
+- 0 controles fallidos.
+- Navegación móvil y escritorio.
+- Apertura real de ambas demostraciones.
+- Navegación mediante teclado y restauración del foco.
+- Movimiento reducido.
+- Funcionamiento del catálogo sin JavaScript.
+- Conservación de los casos de estudio existentes.
+
+Resultado acumulado:
+
+**128/128 controles aprobados.**
+
+Revisión visual del catálogo realizada en las seis
+resoluciones evaluadas.
+
+### Decisiones técnicas
+
+- Sin nuevas dependencias.
+- Sin backend ni base de datos.
+- Sin costos adicionales de infraestructura.
+- JavaScript existente conservado.
+- Casos de estudio existentes conservados.
+- Portfolio CV Pro v1.0.0 y DEMO-003 sin modificaciones.
+- Capturas realizadas esperando explícitamente
+  la carga y decodificación del retrato profesional.
+- Datos e identidades exclusivamente ficticios
+  en las demostraciones comerciales.
+
+### Estado de publicación
+
+Validación local completada.
+
+La publicación y la verificación en producción
+se realizan después de integrar la versión a main.
+
+### Próximo objetivo comercial
+
+- Presentar Portfolio CV Pro a potenciales clientes.
+- Registrar consultas y necesidades reales.
+- Preparar propuestas comerciales personalizadas.
+- Buscar la primera venta del producto.
+- Priorizar la demanda real antes de ampliar funcionalidades.
