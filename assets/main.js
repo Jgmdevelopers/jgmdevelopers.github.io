@@ -34,6 +34,10 @@ function onDesktopChange(event) { if (event.matches) closeMenu(); }
 if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', onDesktopChange);
 else desktopQuery.addListener?.(onDesktopChange);
 
+if (menuButton && navigation) {
+  menuButton.closest('.portfolio-header')?.classList.add('menu-ready');
+}
+
 const yearNode = document.querySelector('#year');
 if (yearNode) yearNode.textContent = String(new Date().getFullYear());
 
@@ -74,6 +78,10 @@ if ('IntersectionObserver' in window && !reduceMotion.matches) {
   }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
   targets.forEach(target => {
     target.classList.add('reveal');
+    target.addEventListener('focusin', () => {
+      target.classList.add('is-visible');
+      revealObserver.unobserve(target);
+    }, { once: true });
     revealObserver.observe(target);
   });
   document.documentElement.classList.add('motion-ready');

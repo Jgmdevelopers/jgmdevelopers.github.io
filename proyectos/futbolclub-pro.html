@@ -44,7 +44,7 @@
 <a class="brand" href="../index.html#inicio"><span class="brand-symbol">&lt;/&gt;</span> GM<span class="brand-dot">.</span>DEV</a>
 <a class="nav-cta" href="../index.html#proyectos">← Volver a proyectos</a>
 </nav></header>
-<main class="container case-main" id="contenido">
+<main class="container case-main" id="contenido" tabindex="-1">
  <a class="case-back" href="../index.html#proyectos">← Todos los proyectos</a>
  <div class="case-header">
   <span class="eyebrow">CASO DE ESTUDIO · PROYECTO INDEPENDIENTE</span>
@@ -72,10 +72,10 @@
    <aside>
     <div class="case-panel">
      <span class="case-kicker">Evidencia visual</span><h2>Dashboard del sistema</h2>
-     <button class="case-image-trigger" type="button" aria-label="Ampliar imagen del dashboard de FútbolClub Pro" aria-haspopup="dialog" aria-controls="dashboard-modal">
+     <a class="case-image-trigger" href="https://raw.githubusercontent.com/Jgmdevelopers/futbolclub-pro-showcase/main/assets/dashboard-real.png" aria-label="Ampliar imagen del dashboard de FútbolClub Pro">
       <img class="case-image" src="https://raw.githubusercontent.com/Jgmdevelopers/futbolclub-pro-showcase/main/assets/dashboard-real.png" alt="Captura publicada del dashboard de FútbolClub Pro, plataforma de gestión deportiva." loading="lazy" width="600" height="308">
       <span class="case-zoom-hint" aria-hidden="true">Ampliar imagen ↗</span>
-     </button>
+     </a>
      <p class="case-caption">Imagen real publicada en el showcase público del proyecto. La aplicación no ofrece una demostración pública.</p>
      <div class="case-actions"><a class="btn primary" href="https://github.com/Jgmdevelopers/futbolclub-pro-showcase" target="_blank" rel="noopener noreferrer">Ver showcase ↗</a></div>
     </div>
@@ -96,15 +96,32 @@
   const dashboardModal = document.querySelector('#dashboard-modal');
   const closeModal = document.querySelector('.case-modal-close');
 
-  if (imageTrigger && dashboardModal && typeof dashboardModal.showModal === 'function') {
-    imageTrigger.addEventListener('click', () => dashboardModal.showModal());
-    closeModal?.addEventListener('click', () => dashboardModal.close());
+  if (imageTrigger && dashboardModal && closeModal && typeof dashboardModal.showModal === 'function') {
+    imageTrigger.setAttribute('role', 'button');
+    imageTrigger.setAttribute('aria-haspopup', 'dialog');
+    imageTrigger.setAttribute('aria-controls', dashboardModal.id);
+    imageTrigger.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 ||
+          event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      try {
+        dashboardModal.showModal();
+        event.preventDefault();
+      } catch {
+        // Si el dialogo no puede abrirse, conservar la navegacion nativa.
+      }
+    });
+    imageTrigger.addEventListener('keydown', event => {
+      if (event.key === ' ') {
+        event.preventDefault();
+        if (!event.repeat) imageTrigger.click();
+      }
+    });
+    closeModal.addEventListener('click', () => dashboardModal.close());
     dashboardModal.addEventListener('click', event => {
       if (event.target === dashboardModal) dashboardModal.close();
     });
-  } else if (imageTrigger) {
-    imageTrigger.addEventListener('click', () => {
-      window.open(imageTrigger.querySelector('img')?.src, '_blank', 'noopener,noreferrer');
+    dashboardModal.addEventListener('close', () => {
+      imageTrigger.focus({ preventScroll: true });
     });
   }
 </script>
