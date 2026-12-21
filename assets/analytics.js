@@ -20,6 +20,130 @@
   let notice = null;
   let preference = readPreference();
 
+  const COMMERCIAL_ACTIONS = Object.freeze({
+    site_contact: {
+      event: "contact_intent_click",
+      product_id: "gmdev",
+    },
+    portfolio_email: {
+      event: "contact_click",
+      product_id: "portfolio_cv_pro",
+      contact_channel: "email",
+    },
+    juris_email: {
+      event: "contact_click",
+      product_id: "jurisweb_pro",
+      contact_channel: "email",
+    },
+    general_email: {
+      event: "contact_click",
+      product_id: "gmdev",
+      contact_channel: "email",
+    },
+    linkedin: {
+      event: "contact_click",
+      product_id: "gmdev",
+      contact_channel: "linkedin",
+    },
+    portfolio_demo_primary: {
+      event: "demo_click",
+      product_id: "portfolio_cv_pro",
+      demo_variant: "primary",
+    },
+    portfolio_demo_alternate: {
+      event: "demo_click",
+      product_id: "portfolio_cv_pro",
+      demo_variant: "alternate",
+    },
+    juris_demo: {
+      event: "demo_click",
+      product_id: "jurisweb_pro",
+      demo_variant: "primary",
+    },
+    futbolclub_case: {
+      event: "project_view_click",
+      product_id: "futbolclub_pro",
+    },
+    predict_case: {
+      event: "project_view_click",
+      product_id: "gm_predict_ai",
+    },
+    futbolclub_contact: {
+      event: "contact_intent_click",
+      product_id: "futbolclub_pro",
+    },
+    predict_contact: {
+      event: "contact_intent_click",
+      product_id: "gm_predict_ai",
+    },
+  });
+
+  function getContentLanguage() {
+    const language = document.documentElement.lang.toLowerCase().split("-")[0];
+
+    return ["es", "en"].includes(language) ? language : "unknown";
+  }
+
+  function getSourceSection(link) {
+    if (link.closest("nav")) {
+      return "navigation";
+    }
+
+    const section = link.closest("section[id]")?.id;
+
+    const allowedSections = [
+      "inicio",
+      "productos",
+      "servicios",
+      "proyectos",
+      "sobre-mi",
+      "contacto",
+    ];
+
+    return allowedSections.includes(section) ? section : "other";
+  }
+
+  function trackCommercialAction(event) {
+    if (
+      !IS_PRODUCTION ||
+      preference !== "granted" ||
+      !initialized ||
+      window[DISABLE_KEY] !== false ||
+      typeof window.gtag !== "function" ||
+      event.defaultPrevented ||
+      event.button !== 0
+    ) {
+      return;
+    }
+
+    if (!(event.target instanceof Element)) {
+      return;
+    }
+
+    const link = event.target.closest("a[data-gm-action]");
+
+    if (!link) {
+      return;
+    }
+
+    const action = link.dataset.gmAction;
+
+    if (!Object.prototype.hasOwnProperty.call(COMMERCIAL_ACTIONS, action)) {
+      return;
+    }
+
+    const { event: eventName, ...parameters } = COMMERCIAL_ACTIONS[action];
+
+    window.gtag("event", eventName, {
+      ...parameters,
+      send_to: MEASUREMENT_ID,
+      content_language: getContentLanguage(),
+      source_section: getSourceSection(link),
+      page_location: window.location.origin + window.location.pathname,
+      page_referrer: safeReferrer(),
+    });
+  }
+
   function readPreference() {
     try {
       const value = localStorage.getItem(STORAGE_KEY);
@@ -211,6 +335,8 @@
     window[DISABLE_KEY] = preference !== "granted";
 
     addFooterPreferences();
+
+    document.addEventListener("click", trackCommercialAction);
 
     if (preference === "granted") {
       enableAnalytics();
