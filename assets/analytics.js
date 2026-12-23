@@ -84,6 +84,35 @@
     return ["es", "en"].includes(language) ? language : "unknown";
   }
 
+  const PRIVACY_TEXT = Object.freeze({
+    es: {
+      label: "Preferencias de analítica",
+      title: "Preferencias de privacidad",
+      description:
+        "Utilizamos Google Analytics para conocer cómo se visita GM.DEV. La analítica es opcional y solo se activa si la aceptás.",
+      privacyLink: "/privacidad.html",
+      moreInformation: "Más información sobre privacidad",
+      reject: "Rechazar analítica",
+      accept: "Aceptar analítica",
+    },
+    en: {
+      label: "Analytics preferences",
+      title: "Privacy preferences",
+      description:
+        "We use Google Analytics to understand how GM.DEV is used. Analytics is optional and is only enabled if you accept it.",
+      privacyLink: "/en/privacy.html",
+      moreInformation: "More information about privacy",
+      reject: "Reject analytics",
+      accept: "Accept analytics",
+    },
+  });
+
+  function getPrivacyText() {
+    return getContentLanguage() === "en"
+      ? PRIVACY_TEXT.en
+      : PRIVACY_TEXT.es;
+  }
+
   function getSourceSection(link) {
     if (link.closest("nav")) {
       return "navigation";
@@ -271,27 +300,27 @@
     notice = document.createElement("aside");
     notice.className = "gm-analytics-notice";
 
-    notice.setAttribute("aria-label", "Preferencias de analítica");
+    const copy = getPrivacyText();
+
+    notice.setAttribute("aria-label", copy.label);
 
     notice.innerHTML = `
-      <h2>Preferencias de privacidad</h2>
+      <h2>${copy.title}</h2>
 
       <p>
-        Utilizamos Google Analytics para conocer cómo
-        se visita GM.DEV. La analítica es opcional y
-        solo se activa si la aceptás.
+        ${copy.description}
       </p>
 
-      <a href="/privacidad.html">
-        Más información sobre privacidad
+      <a href="${copy.privacyLink}">
+        ${copy.moreInformation}
       </a>
 
       <div class="gm-analytics-actions">
         <button type="button" data-choice="denied">
-          Rechazar analítica
+          ${copy.reject}
         </button>
         <button type="button" data-choice="granted">
-          Aceptar analítica
+          ${copy.accept}
         </button>
       </div>
     `;
@@ -322,7 +351,7 @@
 
     button.type = "button";
     button.className = "gm-analytics-settings";
-    button.textContent = "Preferencias de privacidad";
+    button.textContent = getPrivacyText().title;
 
     button.addEventListener("click", () => {
       openPreferences(true);
