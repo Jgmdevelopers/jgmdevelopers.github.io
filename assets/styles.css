@@ -1766,3 +1766,135 @@ footer {
     border-top: 1px solid var(--border-dark);
   }
 }
+
+
+/* GM.DEV v1.12 - Ingenieria aplicada */
+
+.section.site-technology {
+  padding-block: 0 32px;
+}
+
+.site-technology-panel {
+  padding: clamp(20px, 3.5vw, 36px);
+  background: var(--page-black);
+  border: 1px solid var(--border-dark);
+  border-radius: 15px;
+}
+
+.site-technology-panel .section-head {
+  max-width: 850px;
+  margin-bottom: 24px;
+}
+
+.site-technology-panel h2 {
+  font-size: clamp(26px, 3.4vw, 36px);
+  margin: 12px 0;
+}
+
+.site-technology-panel .section-head p {
+  margin-bottom: 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.site-capabilities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.site-capabilities > div {
+  min-width: 0;
+  padding: 18px;
+  background: var(--surface-black);
+  border: 1px solid var(--border-dark);
+  border-radius: 10px;
+}
+
+.site-capability-icon {
+  display: block;
+  color: var(--accent);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.site-capabilities dt {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 750;
+  margin-bottom: 6px;
+}
+
+.site-capabilities dd {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.site-verification {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-dark);
+}
+
+.site-verification > p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 18px;
+}
+
+.site-verification-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+}
+
+.site-verification-grid dt {
+  color: var(--accent);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-verification-grid dd {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 7px 0 0;
+}
+
+@media (max-width: 650px) {
+  .site-capabilities {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-capabilities > div {
+    padding: 16px;
+  }
+
+  .site-technology-panel {
+    padding: 20px;
+  }
+
+  .site-verification-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .site-verification-grid > div {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+
+  .site-verification-grid dd {
+    margin: 0;
+  }
+}
