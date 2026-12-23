@@ -1,4 +1,12 @@
 // GM.DEV v1.1: navegación accesible y transiciones progresivas.
+const menuLanguage = document.documentElement.lang
+  .toLowerCase()
+  .split('-')[0];
+
+const menuLabels = menuLanguage === 'en'
+  ? { open: 'Open menu', close: 'Close menu' }
+  : { open: 'Abrir menú', close: 'Cerrar menú' };
+
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.nav-links');
 const navItems = [...(navigation?.querySelectorAll('a[href^="#"]') ?? [])];
@@ -8,7 +16,7 @@ function closeMenu({ restoreFocus = false } = {}) {
   const wasOpen = navigation.classList.contains('open');
   navigation.classList.remove('open');
   menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', 'Abrir menú');
+  menuButton.setAttribute('aria-label', menuLabels.open);
   if (restoreFocus && wasOpen) menuButton.focus();
 }
 
@@ -19,7 +27,7 @@ menuButton?.addEventListener('click', () => {
   } else {
     navigation?.classList.add('open');
     menuButton.setAttribute('aria-expanded', 'true');
-    menuButton.setAttribute('aria-label', 'Cerrar menú');
+    menuButton.setAttribute('aria-label', menuLabels.close);
   }
 });
 

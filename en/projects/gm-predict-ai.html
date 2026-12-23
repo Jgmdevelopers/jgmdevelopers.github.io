@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta
+      name="description"
+      content="GM Predict AI case study: historical data processing, OHLCV validation and automated testing with Python."
+    />
+
+    <meta name="theme-color" content="#08121f" />
+
+    <title>GM Predict AI | Data validation with Python — GM.DEV</title>
+    <link
+      rel="canonical"
+      href="https://jgmdevelopers.github.io/en/projects/gm-predict-ai.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GM.DEV" />
+    <meta property="og:locale" content="en_US" />
+
+    <meta
+      property="og:url"
+      content="https://jgmdevelopers.github.io/en/projects/gm-predict-ai.html"
+    />
+
+    <meta
+      property="og:title"
+      content="GM Predict AI | Data engineering with Python"
+    />
+
+    <meta
+      property="og:description"
+      content="Case study on historical data processing, OHLCV validation, temporal integrity and automated testing with Python."
+    />
+
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+
+    <meta
+      property="og:image"
+      content="https://jgmdevelopers.github.io/assets/img/gmdev-social.png"
+    />
+
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta
+      property="og:image:alt"
+      content="GM.DEV — Web development and digital products (Spanish-language social preview)."
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta
+      name="twitter:image"
+      content="https://jgmdevelopers.github.io/assets/img/gmdev-social.png"
+    />
+
+    <link rel="stylesheet" href="../../assets/styles.css" />
+    <link rel="stylesheet" href="../../assets/analytics.css" />
+    <script src="../../assets/analytics.js" defer></script>
+
+    <!-- GM.DEV v1.11 - International SEO -->
+    <link rel="alternate" hreflang="es" href="https://jgmdevelopers.github.io/proyectos/gm-predict-ai.html" />
+    <link rel="alternate" hreflang="en" href="https://jgmdevelopers.github.io/en/projects/gm-predict-ai.html" />
+    <link rel="alternate" hreflang="x-default" href="https://jgmdevelopers.github.io/proyectos/gm-predict-ai.html" />
+
+    <meta property="og:locale:alternate" content="es_AR" />
+  </head>
+
+  <body>
+    <a class="skip" href="#contenido">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="container nav" aria-label="Main navigation">
+        <a class="brand" href="../#inicio">
+          <span class="brand-symbol">&lt;/&gt;</span>
+          GM<span class="brand-dot">.</span>DEV
+        </a>
+
+        <a href="../#proyectos" class="nav-cta">
+          ← Back to projects
+        </a>
+
+        <div
+          class="language-switch"
+          role="group"
+          aria-label="Website language"
+        >
+          <a
+            href="/proyectos/gm-predict-ai.html"
+            hreflang="es"
+            lang="es"
+            aria-label="Español"
+          >ES</a>
+          <a
+            href="/en/projects/gm-predict-ai.html"
+            hreflang="en"
+            lang="en"
+            aria-label="English" aria-current="page"
+          >EN</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+      <section class="hero container" aria-labelledby="titulo-proyecto">
+        <div class="hero-copy">
+          <span class="eyebrow"> CASE STUDY · PYTHON · DATA </span>
+
+          <h1 id="titulo-proyecto">
+            GM Predict AI:
+            <span class="gradient-text">reliable data</span>
+            for predictive models.
+          </h1>
+
+          <p class="lead">
+            A Python research and development project focused on time series analysis. Its current stage focuses on historical data acquisition, pagination and validation, using automated tests to verify component behavior.
+          </p>
+
+          <div class="hero-tags">
+            <span>Python</span>
+            <span>Pytest</span>
+            <span>Pandas</span>
+            <span>CCXT</span>
+            <span>OHLCV</span>
+          </div>
+
+          <div class="hero-actions">
+            <a
+              class="btn primary"
+              href="https://github.com/Jgmdevelopers/gm-predict-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View source code on GitHub ↗
+            </a>
+            <a class="btn secondary" href="#arquitectura">
+              Explore architecture
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="problema">
+        <div class="container">
+          <span class="section-label">01 / PROBLEM</span>
+
+          <h2>Validate before predicting.</h2>
+
+          <p class="lead">
+            Historical data may contain incomplete records, inconsistent intervals or values requiring validation. GM Predict AI addresses this stage with independent components that help verify temporal integrity and time series consistency.
+          </p>
+        </div>
+      </section>
+
+      <section class="section container" id="arquitectura">
+        <span class="section-label">02 / ARCHITECTURE</span>
+        <h2>A modular architecture.</h2>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="card-icon">01</span>
+            <h3>Data ingestion</h3>
+            <p>Historical OHLCV data acquisition and pagination handling.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="card-icon">02</span>
+            <h3>Validation</h3>
+            <p>
+              Verification of records, intervals, chronological order and error conditions.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <span class="card-icon">03</span>
+            <h3>Testing</h3>
+            <p>
+              Automated testing with pytest, including edge cases and mocks.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="flujo-datos">
+        <div class="container">
+          <span class="section-label">03 / DATA FLOW</span>
+
+          <h2>From historical data to a reliable foundation.</h2>
+
+          <p class="lead">
+            The project separates data acquisition and validation from future supervised learning stages.
+          </p>
+
+          <div class="pipeline">
+            <div class="pipeline-step">
+              <span>01</span>
+              <h3>OHLCV source</h3>
+              <p>Historical market data.</p>
+            </div>
+
+            <div class="pipeline-step implemented">
+              <span>02 · Implemented</span>
+              <h3>Ingestion and pagination</h3>
+              <p>Data retrieval across time intervals.</p>
+            </div>
+
+            <div class="pipeline-step implemented">
+              <span>03 · Implemented</span>
+              <h3>Validation</h3>
+              <p>Record verification and temporal consistency checks.</p>
+            </div>
+
+            <div class="pipeline-step planned">
+              <span>04 · Planned</span>
+              <h3>Training and evaluation</h3>
+              <p>Future stages of the predictive system.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="calidad">
+        <div class="section-head">
+          <span class="section-label">04 / TECHNICAL QUALITY</span>
+          <h2>Validate before processing.</h2>
+
+          <p>
+            GM Predict AI uses automated pytest tests to verify validation rules, time series integrity and ingestion behavior under unexpected conditions.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="card-icon" aria-hidden="true">01</span>
+            <h3>OHLCV validation</h3>
+            <p>
+              Tests for prices, volumes, invalid structures, non-finite values and incorrect timestamps.
+            </p>
+            <span class="card-meta"> pytest · Data validation </span>
+          </article>
+
+          <article class="service-card">
+            <span class="card-icon" aria-hidden="true">02</span>
+            <h3>Temporal integrity</h3>
+            <p>
+              Detection of duplicate records, missing intervals, misaligned timestamps and open candles.
+            </p>
+            <span class="card-meta"> Time series · Consistency </span>
+          </article>
+
+          <article class="service-card">
+            <span class="card-icon" aria-hidden="true">03</span>
+            <h3>Mock-based testing</h3>
+            <p>
+              Simulated external responses to verify batch downloads, query parameters and error conditions without relying on internet access.
+            </p>
+            <span class="card-meta"> unittest.mock · Isolated tests </span>
+          </article>
+        </div>
+
+        <div class="hero-actions">
+          <a
+            class="btn secondary"
+            href="https://github.com/Jgmdevelopers/gm-predict-ai/tree/main/tests"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View tests on GitHub ↗
+          </a>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="evolucion">
+        <div class="container">
+          <span class="section-label">05 / ROADMAP</span>
+
+          <h2>From data to model.</h2>
+
+          <p class="lead">
+            Feature engineering, training, evaluation and prediction modules are part of the planned architecture. No trained model results or verified predictive metrics are presented yet.
+          </p>
+        </div>
+      </section>
+
+      <section class="section container" id="contacto">
+        <span class="section-label">06 / CONTACT</span>
+        <h2>Need to automate processes with Python?</h2>
+
+        <p class="lead">
+          I develop tools for data processing, validation and repetitive task automation.
+        </p>
+
+        <a class="btn primary" href="../#contacto" data-gm-action="predict_contact"> Get in touch ↗ </a>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <span><strong>GM.DEV</strong> · Gabriel Molina</span>
+        <a href="../#proyectos">Back to portfolio ↑</a>
+      </div>
+    </footer>
+
+    <script src="../../assets/main.js" defer></script>
+  </body>
+</html>
