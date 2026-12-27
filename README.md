@@ -182,3 +182,51 @@ se realizan después de integrar la versión a main.
 - Preparar propuestas comerciales personalizadas.
 - Buscar la primera venta del producto.
 - Priorizar la demanda real antes de ampliar funcionalidades.
+
+## GM.DEV v1.13.0 — GM Store Pro
+
+### Incorporación comercial
+
+GM Store Pro Essential se incorpora al catálogo de productos digitales
+disponibles para contratar.
+
+- Catálogo digital con identidad visual personalizada.
+- Diseño responsive.
+- Categorías, búsqueda y filtros.
+- Variantes y fichas de productos compartibles.
+- Presentación comercial en español e inglés.
+- Solicitudes de presupuesto mediante correo electrónico.
+
+### Demostración
+
+- Valkyrie Store v1.0.4.
+- URL: https://jgmdevelopers.github.io/valkyrie-store/?demo=1
+- Datos ilustrativos y consultas por WhatsApp deshabilitadas.
+- Captura real del catálogo, optimizada en WebP.
+
+La edición Essential no incluye pagos online, administración automática
+de inventario ni integración con ADAPTA.
+
+### Validaciones previas a la liberación
+
+- Contrato de aceptación: 8/8.
+- Regresión funcional responsive: 10/10.
+- Confirmación visual móvil: 2/2.
+- Analítica comercial, privacidad y SEO: 12/12.
+- Preservación de los productos comerciales existentes.
+- Revisión visual humana aprobada.
+- Sin modificaciones en Valkyrie Store.
+
+La analítica fue validada en un navegador aislado, sin enviar eventos
+reales a Google Analytics.
+
+### Decisiones técnicas
+
+- Identidad Dark Premium preservada.
+- Sin dependencias adicionales.
+- Sin nuevas páginas ni ampliación del sitemap.
+- Eventos comerciales sujetos al consentimiento existente.
+- Recursos CSS y analítica versionados.
+
+La verificación pública se realiza después de integrar la versión
+en main y completar el despliegue.

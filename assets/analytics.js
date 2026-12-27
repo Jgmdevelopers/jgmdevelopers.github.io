@@ -35,6 +35,16 @@
       product_id: "jurisweb_pro",
       contact_channel: "email",
     },
+    store_email: {
+      event: "contact_click",
+      product_id: "gm_store_pro",
+      contact_channel: "email",
+    },
+    store_demo: {
+      event: "demo_click",
+      product_id: "gm_store_pro",
+      demo_variant: "primary",
+    },
     general_email: {
       event: "contact_click",
       product_id: "gmdev",
