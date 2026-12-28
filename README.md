@@ -230,3 +230,42 @@ reales a Google Analytics.
 
 La verificación pública se realiza después de integrar la versión
 en main y completar el despliegue.
+
+## GM.DEV v1.14.0 — Invita Pro
+
+Fecha: 2026-12-28.
+
+### Incorporación comercial
+
+Se incorpora Invita Pro como producto de invitaciones digitales
+personalizadas dentro del catálogo oficial de GM.DEV.
+
+La presentación comercial está disponible en español e inglés.
+
+### Colecciones
+
+- [Casamiento — Romántico Editorial](https://invita-pro-demo.gabrielmolinalp.workers.dev/demos/casamiento-romantico-editorial/)
+- [Fiesta de 15 — Midnight Glamour](https://invita-pro-demo.gabrielmolinalp.workers.dev/demos/fiesta-15-midnight-glamour/)
+- [Cumpleaños — Universo de Colores](https://invita-pro-demo.gabrielmolinalp.workers.dev/demos/cumpleanos-infantil/)
+
+Las demostraciones utilizan datos ficticios y no tienen contactos
+reales de WhatsApp ni ubicaciones externas configuradas.
+
+### Integración técnica
+
+- Ficha comercial bilingüe.
+- Tres demostraciones con enlaces directos.
+- Capturas reales optimizadas en WebP.
+- Diseño responsive integrado al sistema visual existente.
+- Navegación por teclado y nombres accesibles.
+- Actualización SEO en español e inglés.
+- Eventos comerciales sujetos al consentimiento analítico.
+- Preservación de productos y funcionalidades anteriores.
+
+### Validaciones previas a la publicación
+
+- Contrato de aceptación: 10/10 PASS.
+- Regresión funcional y accesibilidad: 16/16 PASS.
+- Analítica, privacidad y SEO: 12/12 PASS.
+- Integridad SHA256 de los archivos evaluados.
+- Autorización comercial de Invita Pro: INV-PUB-002.

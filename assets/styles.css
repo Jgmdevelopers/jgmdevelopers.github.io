@@ -1943,3 +1943,57 @@ footer {
     text-align: center;
   }
 }
+
+/* GM.DEV v1.14.0 - Invita Pro */
+
+.product-card-invita {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.product-card-invita .product-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.product-card-invita .product-subtitle {
+  margin-top: 24px;
+}
+
+.product-card-invita .product-features {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+}
+
+.product-card-invita .product-showcase {
+  background: var(--surface-black);
+}
+
+.product-card-invita .product-demo-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.product-card-invita .invita-demo-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.product-card-invita .invita-demo-link:hover .invita-demo-action {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 1000px) {
+  .product-card-invita .product-demo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .product-card-invita .product-demo-grid,
+  .product-card-invita .product-features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

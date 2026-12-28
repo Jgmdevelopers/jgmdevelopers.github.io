@@ -45,6 +45,26 @@
       product_id: "gm_store_pro",
       demo_variant: "primary",
     },
+    invita_email: {
+      event: "contact_click",
+      product_id: "invita_pro",
+      contact_channel: "email",
+    },
+    invita_demo_casamiento: {
+      event: "demo_click",
+      product_id: "invita_pro",
+      demo_variant: "casamiento_romantico_editorial",
+    },
+    invita_demo_fiesta_15: {
+      event: "demo_click",
+      product_id: "invita_pro",
+      demo_variant: "fiesta_15_midnight_glamour",
+    },
+    invita_demo_cumpleanos: {
+      event: "demo_click",
+      product_id: "invita_pro",
+      demo_variant: "cumpleanos_infantil",
+    },
     general_email: {
       event: "contact_click",
       product_id: "gmdev",
